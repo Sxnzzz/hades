@@ -3,15 +3,17 @@
 
 # compile C with /usr/bin/cc
 # compile CXX with /usr/bin/c++
-C_DEFINES = -DWLR_USE_UNSTABLE
+C_DEFINES = 
 
 C_INCLUDES = -isystem /usr/include/wlroots-0.20 -isystem /usr/include/pixman-1 -isystem /usr/include/libdrm
 
-C_FLAGS = -std=gnu11
+C_FLAGS = -std=gnu11 -Wall -Wextra
 
-CXX_DEFINES = -DWLR_USE_UNSTABLE
+CXX_DEFINES = 
 
 CXX_INCLUDES = -isystem /usr/include/wlroots-0.20 -isystem /usr/include/pixman-1 -isystem /usr/include/libdrm
 
-CXX_FLAGS = -std=gnu++20
+CXX_FLAGS = -std=gnu++17 -Wall -Wextra
+
+# Custom defines: CMakeFiles/hades.dir/src/wlroots_backend.c.o_DEFINES = WLR_USE_UNSTABLE
 

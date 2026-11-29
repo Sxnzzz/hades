@@ -90,15 +90,15 @@ CMakeFiles/hades.dir/src/wlroots_backend.c.o: CMakeFiles/hades.dir/flags.make
 CMakeFiles/hades.dir/src/wlroots_backend.c.o: /home/senz/hades/src/wlroots_backend.c
 CMakeFiles/hades.dir/src/wlroots_backend.c.o: CMakeFiles/hades.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/senz/hades/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/hades.dir/src/wlroots_backend.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/hades.dir/src/wlroots_backend.c.o -MF CMakeFiles/hades.dir/src/wlroots_backend.c.o.d -o CMakeFiles/hades.dir/src/wlroots_backend.c.o -c /home/senz/hades/src/wlroots_backend.c
+	/usr/bin/cc $(C_DEFINES) -DWLR_USE_UNSTABLE $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/hades.dir/src/wlroots_backend.c.o -MF CMakeFiles/hades.dir/src/wlroots_backend.c.o.d -o CMakeFiles/hades.dir/src/wlroots_backend.c.o -c /home/senz/hades/src/wlroots_backend.c
 
 CMakeFiles/hades.dir/src/wlroots_backend.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/hades.dir/src/wlroots_backend.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/senz/hades/src/wlroots_backend.c > CMakeFiles/hades.dir/src/wlroots_backend.c.i
+	/usr/bin/cc $(C_DEFINES) -DWLR_USE_UNSTABLE $(C_INCLUDES) $(C_FLAGS) -E /home/senz/hades/src/wlroots_backend.c > CMakeFiles/hades.dir/src/wlroots_backend.c.i
 
 CMakeFiles/hades.dir/src/wlroots_backend.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/hades.dir/src/wlroots_backend.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/senz/hades/src/wlroots_backend.c -o CMakeFiles/hades.dir/src/wlroots_backend.c.s
+	/usr/bin/cc $(C_DEFINES) -DWLR_USE_UNSTABLE $(C_INCLUDES) $(C_FLAGS) -S /home/senz/hades/src/wlroots_backend.c -o CMakeFiles/hades.dir/src/wlroots_backend.c.s
 
 # Object files for target hades
 hades_OBJECTS = \

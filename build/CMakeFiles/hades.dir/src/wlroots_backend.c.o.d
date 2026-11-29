@@ -1,30 +1,30 @@
 CMakeFiles/hades.dir/src/wlroots_backend.c.o: \
  /home/senz/hades/src/wlroots_backend.c /usr/include/stdc-predef.h \
- /usr/include/wayland-server-core.h /usr/include/sys/types.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
+ /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/bits/wordsize.h /usr/include/bits/timesize.h \
  /usr/include/sys/cdefs.h /usr/include/bits/long-double.h \
  /usr/include/gnu/stubs.h /usr/include/gnu/stubs-64.h \
  /usr/include/bits/types.h /usr/include/bits/typesizes.h \
- /usr/include/bits/time64.h /usr/include/bits/types/clock_t.h \
+ /usr/include/bits/time64.h /usr/include/bits/wchar.h \
+ /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \
+ /usr/include/bits/stdint-least.h /usr/include/wayland-server-core.h \
+ /usr/include/sys/types.h /usr/include/bits/types/clock_t.h \
  /usr/include/bits/types/clockid_t.h /usr/include/bits/types/time_t.h \
  /usr/include/bits/types/timer_t.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h \
- /usr/include/bits/stdint-intn.h /usr/include/endian.h \
- /usr/include/bits/endian.h /usr/include/bits/endianness.h \
- /usr/include/bits/byteswap.h /usr/include/bits/uintn-identity.h \
- /usr/include/sys/select.h /usr/include/bits/select.h \
- /usr/include/bits/types/sigset_t.h /usr/include/bits/types/__sigset_t.h \
+ /usr/include/endian.h /usr/include/bits/endian.h \
+ /usr/include/bits/endianness.h /usr/include/bits/byteswap.h \
+ /usr/include/bits/uintn-identity.h /usr/include/sys/select.h \
+ /usr/include/bits/select.h /usr/include/bits/types/sigset_t.h \
+ /usr/include/bits/types/__sigset_t.h \
  /usr/include/bits/types/struct_timeval.h \
  /usr/include/bits/types/struct_timespec.h \
  /usr/include/bits/pthreadtypes.h /usr/include/bits/thread-shared-types.h \
  /usr/include/bits/pthreadtypes-arch.h \
  /usr/include/bits/atomic_wide_counter.h /usr/include/bits/struct_mutex.h \
  /usr/include/bits/struct_rwlock.h \
- /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
- /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
- /usr/include/bits/wchar.h /usr/include/bits/stdint-uintn.h \
- /usr/include/bits/stdint-least.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h \
  /usr/include/wayland-util.h /usr/include/math.h \
  /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
@@ -34,17 +34,17 @@ CMakeFiles/hades.dir/src/wlroots_backend.c.o: \
  /usr/include/bits/mathcalls-helper-functions.h \
  /usr/include/bits/mathcalls.h /usr/include/inttypes.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h \
- /usr/include/wayland-version.h /usr/include/wlroots-0.20/wlr/backend.h \
+ /usr/include/wayland-version.h /usr/include/wayland-server-protocol.h \
+ /usr/include/wayland-server.h /usr/include/wayland-server-core.h \
+ /usr/include/wayland-server-protocol.h \
+ /usr/include/wlroots-0.20/wlr/backend.h \
  /usr/include/wlroots-0.20/wlr/types/wlr_output.h \
  /usr/include/pixman-1/pixman.h /usr/include/pixman-1/pixman-version.h \
  /usr/include/time.h /usr/include/bits/time.h \
  /usr/include/bits/types/struct_tm.h \
  /usr/include/bits/types/struct_itimerspec.h \
  /usr/include/bits/types/locale_t.h /usr/include/bits/types/__locale_t.h \
- /usr/include/wayland-server-protocol.h /usr/include/wayland-server.h \
- /usr/include/wayland-server-core.h \
- /usr/include/wayland-server-protocol.h /usr/include/wayland-util.h \
- /usr/include/wlroots-0.20/wlr/render/color.h \
+ /usr/include/wayland-util.h /usr/include/wlroots-0.20/wlr/render/color.h \
  /usr/include/wlroots-0.20/wlr/render/wlr_renderer.h \
  /usr/include/wlroots-0.20/wlr/render/pass.h \
  /usr/include/wlroots-0.20/wlr/util/box.h \
@@ -52,4 +52,21 @@ CMakeFiles/hades.dir/src/wlroots_backend.c.o: \
  /usr/include/wlroots-0.20/wlr/render/dmabuf.h \
  /usr/include/wlroots-0.20/wlr/types/wlr_buffer.h \
  /usr/include/wlroots-0.20/wlr/util/addon.h \
- /usr/include/wlroots-0.20/wlr/render/allocator.h
+ /usr/include/wlroots-0.20/wlr/render/allocator.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_shm.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_xdg_shell.h \
+ /usr/include/wayland-protocols/xdg-shell-enum.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_compositor.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_seat.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_input_device.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_keyboard.h \
+ /usr/include/xkbcommon/xkbcommon.h /usr/include/stdio.h \
+ /usr/include/bits/types/__fpos_t.h /usr/include/bits/types/__mbstate_t.h \
+ /usr/include/bits/types/__fpos64_t.h /usr/include/bits/types/__FILE.h \
+ /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
+ /usr/include/bits/types/cookie_io_functions_t.h \
+ /usr/include/bits/stdio_lim.h /usr/include/xkbcommon/xkbcommon-names.h \
+ /usr/include/xkbcommon/xkbcommon-keysyms.h \
+ /usr/include/xkbcommon/xkbcommon-compat.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_pointer.h \
+ /usr/include/wlroots-0.20/wlr/types/wlr_subcompositor.h
