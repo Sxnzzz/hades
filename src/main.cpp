@@ -31,6 +31,8 @@ struct wlr_xdg_toplevel;
 struct wlr_scene;
 struct wlr_scene_output;
 struct wlr_scene_rect;
+struct wlr_scene_node;
+struct wlr_surface;
 
 extern "C" {
 
@@ -65,10 +67,6 @@ int hades_output_init_render(
     struct wlr_output *output,
     struct wlr_allocator *allocator,
     struct wlr_renderer *renderer
-);
-
-int hades_output_render(
-    struct wlr_output *output
 );
 
 const char *hades_output_get_name(
@@ -147,6 +145,14 @@ hades_scene_rect_create(
 int hades_scene_output_commit(
     struct wlr_scene_output *scene_output
 );
+
+struct wlr_scene_node *
+hades_scene_surface_create(
+    struct wlr_scene *scene,
+    struct wlr_surface *surface,
+    int x,
+    int y
+);
 }
 
 
@@ -171,6 +177,8 @@ struct Output {
 struct View {
     Server *server;
     struct wlr_xdg_toplevel *toplevel;
+
+    struct wlr_scene_node *scene_node;
 
     struct wl_listener destroy;
 };

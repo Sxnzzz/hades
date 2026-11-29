@@ -7,7 +7,6 @@
 #include <wlr/backend.h>
 
 #include <wlr/render/allocator.h>
-#include <wlr/render/pass.h>
 #include <wlr/render/wlr_renderer.h>
 
 #include <wlr/types/wlr_output.h>
@@ -179,162 +178,6 @@ int hades_output_init_render(
     if (!success) {
         return 0;
     }
-
-    return 1;
-}
-
-
-int hades_output_render(
-    struct wlr_output *output
-) {
-    fprintf(
-        stderr,
-        "\n[HADES RENDER] ---- frame start ----\n"
-    );
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] output=%s size=%dx%d enabled=%d\n",
-        output->name,
-        output->width,
-        output->height,
-        output->enabled
-    );
-
-    if (!output->enabled) {
-        fprintf(
-            stderr,
-            "[HADES RENDER] ERROR: output is disabled\n"
-        );
-        return 0;
-    }
-
-    if (output->width <= 0 || output->height <= 0) {
-        fprintf(
-            stderr,
-            "[HADES RENDER] ERROR: invalid output dimensions\n"
-        );
-        return 0;
-    }
-
-    /*
-     * Initialize output state properly.
-     */
-    struct wlr_output_state state;
-    wlr_output_state_init(&state);
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] output state initialized\n"
-    );
-
-    /*
-     * Begin render pass.
-     */
-    struct wlr_render_pass *pass =
-        wlr_output_begin_render_pass(
-            output,
-            &state,
-            NULL
-        );
-
-    if (!pass) {
-        fprintf(
-            stderr,
-            "[HADES RENDER] ERROR: begin_render_pass returned NULL\n"
-        );
-
-        wlr_output_state_finish(&state);
-        return 0;
-    }
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] render pass acquired\n"
-    );
-
-    /*
-     * Draw background rectangle.
-     */
-    struct wlr_render_rect_options rect = {
-        .box = {
-            .x = 0,
-            .y = 0,
-            .width = output->width,
-            .height = output->height,
-        },
-
-        .color = {
-            .r = 0.08f,
-            .g = 0.08f,
-            .b = 0.10f,
-            .a = 1.0f,
-        },
-
-        .clip = NULL,
-
-        .blend_mode =
-            WLR_RENDER_BLEND_MODE_NONE,
-    };
-
-    wlr_render_pass_add_rect(
-        pass,
-        &rect
-    );
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] background rectangle added\n"
-    );
-
-    /*
-     * Submit render pass.
-     */
-    if (!wlr_render_pass_submit(pass)) {
-        fprintf(
-            stderr,
-            "[HADES RENDER] ERROR: render pass submission failed\n"
-        );
-
-        wlr_output_state_finish(&state);
-        return 0;
-    }
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] render pass submitted\n"
-    );
-
-    /*
-     * Commit output state.
-     */
-    if (!wlr_output_commit_state(
-            output,
-            &state
-        )) {
-        fprintf(
-            stderr,
-            "[HADES RENDER] ERROR: output commit failed\n"
-        );
-
-        wlr_output_state_finish(&state);
-        return 0;
-    }
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] output commit successful\n"
-    );
-
-    /*
-     * Release state resources.
-     */
-    wlr_output_state_finish(&state);
-
-    fprintf(
-        stderr,
-        "[HADES RENDER] ---- frame complete ----\n\n"
-    );
 
     return 1;
 }
@@ -601,4 +444,42 @@ hades_scene_rect_create(
 
     fprintf(stderr, "[HADES] Scene background created\n");
     return rect;
+}
+
+struct wlr_scene_node *
+hades_scene_surface_create(
+    struct wlr_scene *scene,
+    struct wlr_surface *surface,
+    int x,
+    int y
+) {
+    struct wlr_scene_tree *tree =
+        wlr_scene_subsurface_tree_create(
+            &scene->tree,
+            surface
+        );
+
+    if (!tree) {
+        fprintf(
+            stderr,
+            "[HADES] Failed to create scene surface\n"
+        );
+        return NULL;
+    }
+
+    struct wlr_scene_node *node =
+        &tree->node;
+
+    wlr_scene_node_set_position(
+        node,
+        x,
+        y
+    );
+
+    fprintf(
+        stderr,
+        "[HADES] Scene surface created\n"
+    );
+
+    return node;
 }
