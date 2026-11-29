@@ -513,3 +513,92 @@ void hades_scene_destroy(
 
     fprintf(stderr, "[HADES] Scene graph destroyed\n");
 }
+
+struct wlr_scene_output *
+hades_scene_output_create(
+    struct wlr_scene *scene,
+    struct wlr_output *output
+) {
+    struct wlr_scene_output *scene_output =
+        wlr_scene_output_create(
+            scene,
+            output
+        );
+
+    if (!scene_output) {
+        fprintf(
+            stderr,
+            "[HADES] Failed to create scene output\n"
+        );
+        return NULL;
+    }
+
+    fprintf(
+        stderr,
+        "[HADES] Scene output created for %s\n",
+        output->name
+    );
+
+    return scene_output;
+}
+
+int hades_scene_output_commit(
+    struct wlr_scene_output *scene_output
+) {
+    if (!scene_output) {
+        fprintf(stderr, "[HADES] Scene output is NULL\n");
+        return 0;
+    }
+
+    if (!wlr_scene_output_commit(
+            scene_output,
+            NULL
+        )) {
+        fprintf(stderr, "[HADES] Scene output commit failed\n");
+        return 0;
+    }
+
+    fprintf(stderr, "[HADES] Scene output committed\n");
+    return 1;
+}
+
+void hades_scene_output_destroy(
+    struct wlr_scene_output *scene_output
+) {
+    if (!scene_output) {
+        return;
+    }
+
+    wlr_scene_output_destroy(
+        scene_output
+    );
+
+    fprintf(
+        stderr,
+        "[HADES] Scene output destroyed\n"
+    );
+}
+
+struct wlr_scene_rect *
+hades_scene_rect_create(
+    struct wlr_scene *scene,
+    int width,
+    int height,
+    const float color[4]
+) {
+    struct wlr_scene_rect *rect =
+        wlr_scene_rect_create(
+            &scene->tree,
+            width,
+            height,
+            color
+        );
+
+    if (!rect) {
+        fprintf(stderr, "[HADES] Failed to create scene background\n");
+        return NULL;
+    }
+
+    fprintf(stderr, "[HADES] Scene background created\n");
+    return rect;
+}

@@ -29,6 +29,8 @@ struct wlr_shm;
 struct wlr_xdg_shell;
 struct wlr_xdg_toplevel;
 struct wlr_scene;
+struct wlr_scene_output;
+struct wlr_scene_rect;
 
 extern "C" {
 
@@ -123,6 +125,28 @@ hades_scene_create(void);
 void hades_scene_destroy(
     struct wlr_scene *scene
 );
+
+struct wlr_scene_output *
+hades_scene_output_create(
+    struct wlr_scene *scene,
+    struct wlr_output *output
+);
+
+void hades_scene_output_destroy(
+    struct wlr_scene_output *scene_output
+);
+
+struct wlr_scene_rect *
+hades_scene_rect_create(
+    struct wlr_scene *scene,
+    int width,
+    int height,
+    const float color[4]
+);
+
+int hades_scene_output_commit(
+    struct wlr_scene_output *scene_output
+);
 }
 
 
@@ -137,6 +161,8 @@ struct Server;
 struct Output {
     Server *server;
     struct wlr_output *output;
+
+    struct wlr_scene_output *scene_output;
 
     struct wl_listener frame;
     struct wl_listener destroy;
@@ -159,10 +185,12 @@ struct Server {
     struct wlr_shm *shm;
     struct wlr_xdg_shell *xdg_shell;
 
-    struct wlr_scene *scene; // NEW
+    struct wlr_scene *scene;
 
     struct wl_listener new_output;
     struct wl_listener new_toplevel;
+
+    struct wlr_scene_rect *background;
 };
 
 
@@ -185,10 +213,10 @@ static void handle_output_frame(
             frame
         );
 
-    if (!hades_output_render(output->output)) {
+    if (!hades_scene_output_commit(output->scene_output)) {
         std::fprintf(
             stderr,
-            "Hades: failed to render output frame\n"
+            "Hades: failed to render scene output frame\n"
         );
     }
 }
@@ -213,6 +241,10 @@ static void handle_output_destroy(
 
     wl_list_remove(&output->frame.link);
     wl_list_remove(&output->destroy.link);
+
+    hades_scene_output_destroy(
+        output->scene_output
+    );
 
     delete output;
 }
@@ -268,6 +300,23 @@ static void handle_new_output(
     out->server = server;
     out->output = output;
 
+    out->scene_output =
+        hades_scene_output_create(
+            server->scene,
+            output
+        );
+
+    if (!out->scene_output) {
+        std::fprintf(
+            stderr,
+            "Hades: failed to create scene output for %s\n",
+            name ? name : "(unknown)"
+        );
+
+        delete out;
+        return;
+    }
+
     /*
      * Frame listener.
      */
@@ -291,16 +340,16 @@ static void handle_new_output(
     );
 
     /*
-     * Render an initial frame.
+     * Render an initial frame using the scene graph.
      */
-    if (!hades_output_render(output)) {
+    if (!hades_scene_output_commit(out->scene_output)) {
         std::fprintf(
             stderr,
-            "Hades: output detected, but initial rendering failed\n"
+            "Hades: failed to commit initial scene frame\n"
         );
     } else {
         std::printf(
-            "Output rendering successfully initialized: %s\n",
+            "Scene rendering successfully initialized: %s\n",
             name ? name : "(unknown)"
         );
     }
@@ -565,6 +614,25 @@ int main() {
         return 1;
     }
 
+    const float background_color[4] = {
+        0.125f,  // R
+        0.125f,  // G
+        0.145f,  // B
+        1.0f     // A
+    };
+
+    server.background =
+        hades_scene_rect_create(
+            server.scene,
+            1280,
+            720,
+            background_color
+        );
+
+    if (!server.background) {
+        std::fprintf(stderr, "Hades: failed to create scene background\n");
+        return 1;
+    }
 
     /*
      * Listen for outputs.
