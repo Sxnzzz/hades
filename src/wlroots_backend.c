@@ -499,3 +499,17 @@ hades_scene_create(void) {
     fprintf(stderr, "[HADES] Scene graph created\n");
     return scene;
 }
+
+void hades_scene_destroy(
+    struct wlr_scene *scene
+) {
+    if (!scene) {
+        return;
+    }
+
+    wlr_scene_node_destroy(
+        &scene->tree.node
+    );
+
+    fprintf(stderr, "[HADES] Scene graph destroyed\n");
+}

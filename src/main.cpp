@@ -119,6 +119,10 @@ int hades_create_subcompositor(
 
 struct wlr_scene *
 hades_scene_create(void);
+
+void hades_scene_destroy(
+    struct wlr_scene *scene
+);
 }
 
 
@@ -543,6 +547,24 @@ int main() {
         return 1;
     }
 
+    /*
+     * Scene graph.
+     */
+    server.scene =
+        hades_scene_create();
+
+    if (!server.scene) {
+        std::fprintf(
+            stderr,
+            "Hades: failed to create scene graph\n"
+        );
+
+        hades_backend_destroy(server.backend);
+        wl_display_destroy(server.display);
+
+        return 1;
+    }
+
 
     /*
      * Listen for outputs.
@@ -635,13 +657,9 @@ int main() {
     /*
      * Cleanup.
      */
-    hades_backend_destroy(
-        server.backend
-    );
-
-    wl_display_destroy(
-        server.display
-    );
+    hades_scene_destroy(server.scene);
+    hades_backend_destroy(server.backend);
+    wl_display_destroy(server.display);
 
     return 0;
 }
